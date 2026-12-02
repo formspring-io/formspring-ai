@@ -5,11 +5,13 @@ Repository: `https://github.com/formspring-io/formspring-ai.git`
 ## Pre-flight
 
 - [ ] `./scripts/check-no-secrets.sh`
+- [ ] `./scripts/check-docs.sh`
 - [ ] `./scripts/check-setup-prompts-sync.sh` (with `pixel-forms` checked out beside this repo; uses `php artisan mcp:export-setup-prompts --check`)
 - [ ] `claude plugin validate . --strict` (Claude Code CLI installed)
-- [ ] Confirm `mcp.json` uses only `${env:FORMSPRING_TOKEN}`
-- [ ] Confirm `.mcp.json` uses only `${user_config.formspring_token}`
-- [ ] Tag release `v1.2.2` and push `main`
+- [ ] Confirm `mcp.json` (Cursor) uses only `${env:FORMSPRING_TOKEN}`
+- [ ] Confirm `.mcp.json` (Claude Code plugin) uses only `${user_config.formspring_token}`
+- [ ] Confirm Claude Code manual instructions in README use `${FORMSPRING_TOKEN}` / `$FORMSPRING_TOKEN` (never `${env:` or `${user_config`)
+- [ ] Tag release `v1.2.3` and push `main`
 
 ## Claude Code
 

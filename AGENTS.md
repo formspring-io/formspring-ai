@@ -9,8 +9,8 @@ Packaging-only repo for Cursor and Claude Code. The hosted MCP server lives at `
 - `skills/`, `commands/`, `agents/`, `hooks/`, `rules/` — shared components at repo root
 - `prompts/` — setup wizard prompts (keep in sync with app `App\Mcp\SetupPrompts`)
 - `scripts/device-auth.sh` — RFC 8628 device flow (`POST /mcp/device/session`, `/mcp/device/token`)
-- `mcp.json` — Cursor / env auth
-- `.mcp.json` — Claude / HTTP + `user_config.formspring_token`
+- `mcp.json` — Cursor / `${env:FORMSPRING_TOKEN}` (Cursor syntax only)
+- `.mcp.json` — Claude Code plugin / HTTP + `${user_config.formspring_token}` (resolves only inside the installed plugin)
 
 ## Auth flow
 
@@ -24,11 +24,18 @@ Client keys must match `config/mcp_clients.php` in the Formspring app (`cursor`,
 
 ```bash
 ./scripts/check-no-secrets.sh
+./scripts/check-docs.sh
 ./scripts/check-setup-prompts-sync.sh   # requires sibling pixel-forms checkout
 claude plugin validate . --strict
 ```
 
-Never commit API tokens. Use `${env:FORMSPRING_TOKEN}` or `${user_config.formspring_token}` only.
+Never commit API tokens. Token placeholder syntax per client:
+
+- Cursor (`mcp.json`): `${env:FORMSPRING_TOKEN}`
+- Claude Code plugin (`.mcp.json`): `${user_config.formspring_token}`
+- Claude Code manual config (docs only): `${FORMSPRING_TOKEN}` in JSON, or `$FORMSPRING_TOKEN` in a `claude mcp add` shell command
+
+Never document `${env:...}` or `${user_config...}` for manual Claude Code setups; Claude Code would send them literally. `scripts/check-docs.sh` enforces this.
 
 **Setup prompt sync:** Canonical text is `app/Mcp/SetupPrompts.php` in pixel-forms. After editing PHP, run:
 

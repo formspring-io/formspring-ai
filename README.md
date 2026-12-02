@@ -21,7 +21,7 @@ In Claude Code you can also run **`/formspring:login`** (plugin command).
 
 **Cursor:** add the export to your shell profile, then reload the window.
 
-**Claude Code:** paste into `formspring_token` plugin settings or export `FORMSPRING_TOKEN`.
+**Claude Code plugin:** paste the token value (without `export FORMSPRING_TOKEN=`) into the plugin's `formspring_token` setting. The plugin reads only that setting; exporting `FORMSPRING_TOKEN` is not enough. The env var is for Cursor and for manual (non-plugin) setups.
 
 Docs: [Device authorization](https://formspring.io/docs/mcp/device-authorization)
 
@@ -55,13 +55,37 @@ Skills appear under **Settings → Rules** (Agent Decides). Optional rule: `form
 
 ### 5. Other agents (OpenClaw, Hermes, VS Code, ChatGPT, …)
 
-Use the same MCP URL and device flow. Install snippets and client keys are on [formspring.io/mcp](https://formspring.io/mcp) and under `resources/docs/mcp/` in the Formspring app repo.
+Use the same MCP URL and device flow. Install snippets and client keys are on [formspring.io/mcp](https://formspring.io/mcp); server capabilities are in the [MCP docs](https://formspring.io/docs/mcp/overview).
 
 ### 6. Manual MCP only (no plugin)
 
-Merge [`mcp.json`](mcp.json) into `.cursor/mcp.json` or `~/.claude.json`. Use only `${env:FORMSPRING_TOKEN}` — never commit a real token.
+Never commit a real token. Each client expands environment variables with its own syntax, so use the snippet for your client.
 
-Claude manual install can use [`.mcp.json`](.mcp.json) with `type: http` at project scope.
+**Cursor:** merge [`mcp.json`](mcp.json) into `.cursor/mcp.json`. It uses Cursor's `${env:FORMSPRING_TOKEN}` syntax, so export `FORMSPRING_TOKEN` before starting Cursor.
+
+**Claude Code:** export `FORMSPRING_TOKEN`, then add the server (your shell expands the token):
+
+```bash
+claude mcp add --transport http formspring https://formspring.io/mcp-server --header "Authorization: Bearer $FORMSPRING_TOKEN"
+```
+
+Or add it to a project `.mcp.json` or `~/.claude.json` yourself. Claude Code expands `${FORMSPRING_TOKEN}` (no `env:` prefix) when it starts:
+
+```json
+{
+  "mcpServers": {
+    "formspring": {
+      "type": "http",
+      "url": "https://formspring.io/mcp-server",
+      "headers": {
+        "Authorization": "Bearer ${FORMSPRING_TOKEN}"
+      }
+    }
+  }
+}
+```
+
+This repo's [`.mcp.json`](.mcp.json) is the Claude Code plugin's own config. Its `${user_config.formspring_token}` only resolves inside the installed plugin, so don't copy it into a project.
 
 ### 7. Verify
 
@@ -75,7 +99,7 @@ You should see workspace forms via MCP. For a full connection check (team, plan,
 
 | Piece | Purpose |
 | --- | --- |
-| `mcp.json` / `.mcp.json` | Remote MCP server + auth |
+| `mcp.json` / `.mcp.json` | Remote MCP server + auth (Cursor / Claude Code plugin) |
 | `skills/` | Product routing + templates + setup flow |
 | `commands/` | Slash workflows (login, verify, inbox, webhooks, create, …) |
 | `prompts/` | Setup prompt text (synced with app wizard) |
@@ -91,6 +115,7 @@ This repository contains **no application code** — only agent packaging. The M
 
 ```bash
 ./scripts/check-no-secrets.sh
+./scripts/check-docs.sh
 claude plugin validate . --strict   # when Claude Code CLI is installed
 ```
 

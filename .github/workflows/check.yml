@@ -14,6 +14,13 @@ jobs:
           chmod +x scripts/check-no-secrets.sh
           ./scripts/check-no-secrets.sh
 
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install docs use the right token syntax per client
+        run: ./scripts/check-docs.sh
+
   links:
     runs-on: ubuntu-latest
     steps:

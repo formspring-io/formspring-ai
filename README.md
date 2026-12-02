@@ -15,6 +15,8 @@ No manual token copy. From this repo:
 # or: ./scripts/device-auth.sh claude-code
 ```
 
+Without a client key the script detects Claude Code or Cursor from its environment (or uses `FORMSPRING_DEVICE_CLIENT`); if it can't tell, it stops and lists the valid keys.
+
 Opens [formspring.io/mcp/device](https://formspring.io/mcp/device) in your browser; after you approve, the script prints `export FORMSPRING_TOKEN=...`.
 
 In Claude Code you can also run **`/formspring:login`** (plugin command).

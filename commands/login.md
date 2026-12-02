@@ -5,12 +5,14 @@ disable-model-invocation: true
 
 # Formspring login (device authorization)
 
-Run the device authorization script for the current plugin client:
+Run the device authorization script:
 
 ```bash
 PLUGIN_ROOT="${CLAUDE_PLUGIN_ROOT:-${CURSOR_PLUGIN_ROOT:-}}"
-"${PLUGIN_ROOT}/scripts/device-auth.sh" "${FORMSPRING_DEVICE_CLIENT:-cursor}"
+"${PLUGIN_ROOT}/scripts/device-auth.sh"
 ```
+
+The script detects the client it runs in (`claude-code` in Claude Code, `cursor` in Cursor). To sign in for a different client, set `FORMSPRING_DEVICE_CLIENT` or pass the key as an argument. If the client cannot be detected, the script stops and lists the valid keys.
 
 **Client keys:** `cursor`, `claude-code`, `claude-desktop`, `vscode`, `openclaw`, `hermes`, `chatgpt`, `codex` (must match [MCP client config](https://formspring.io/mcp)).
 

@@ -25,6 +25,7 @@ Client keys must match `config/mcp_clients.php` in the Formspring app (`cursor`,
 ```bash
 ./scripts/check-no-secrets.sh
 ./scripts/check-docs.sh
+./scripts/check-device-client.sh
 ./scripts/check-setup-prompts-sync.sh   # requires sibling pixel-forms checkout
 claude plugin validate . --strict
 ```

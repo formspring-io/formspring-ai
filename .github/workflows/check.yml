@@ -21,6 +21,13 @@ jobs:
       - name: Install docs use the right token syntax per client
         run: ./scripts/check-docs.sh
 
+  device-client:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: device-auth.sh resolves the client key
+        run: ./scripts/check-device-client.sh
+
   links:
     runs-on: ubuntu-latest
     steps:

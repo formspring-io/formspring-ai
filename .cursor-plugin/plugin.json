@@ -2,7 +2,7 @@
   "name": "formspring",
   "displayName": "Formspring",
   "description": "Create and manage Formspring forms, surveys, funnels, links, and automations from Cursor via the Formspring MCP server.",
-  "version": "1.2.3",
+  "version": "1.2.4",
   "author": {
     "name": "Formspring",
     "url": "https://formspring.io"

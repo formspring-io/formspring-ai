@@ -1,11 +1,96 @@
 #!/usr/bin/env bash
 # RFC 8628 device authorization for Formspring MCP plugins.
-# Usage: ./scripts/device-auth.sh [client_key]
-#   client_key defaults to FORMSPRING_DEVICE_CLIENT or "cursor"
+# Usage: ./scripts/device-auth.sh [--print-client] [client_key]
+#   Client key resolution (first match wins):
+#     1. the client_key argument
+#     2. FORMSPRING_DEVICE_CLIENT
+#     3. auto-detection: CLAUDE_PLUGIN_ROOT -> claude-code, CURSOR_PLUGIN_ROOT -> cursor,
+#        CLAUDECODE=1 -> claude-code, CURSOR_TRACE_ID or TERM_PROGRAM=cursor -> cursor
+#     4. interactive prompt (TTY only); otherwise exit with the list of valid keys
+#   --print-client  print the resolved client key and exit (no network).
 set -euo pipefail
 
 API_BASE="${FORMSPRING_API_URL:-https://formspring.io}"
-CLIENT="${1:-${FORMSPRING_DEVICE_CLIENT:-cursor}}"
+# Must match config/mcp_clients.php in the Formspring app.
+VALID_CLIENTS=(cursor claude-code claude-desktop vscode openclaw hermes chatgpt codex)
+
+PRINT_CLIENT=0
+CLIENT_ARG=""
+for arg in "$@"; do
+  case "$arg" in
+    --print-client) PRINT_CLIENT=1 ;;
+    -h | --help)
+      sed -n '2,10p' "$0" | sed 's/^# \{0,1\}//'
+      exit 0
+      ;;
+    -*)
+      echo "Unknown option: ${arg}" >&2
+      exit 2
+      ;;
+    *)
+      if [[ -n "$CLIENT_ARG" ]]; then
+        echo "Only one client_key may be given." >&2
+        exit 2
+      fi
+      CLIENT_ARG="$arg"
+      ;;
+  esac
+done
+
+valid_keys_message() {
+  local list
+  list=$(printf ', %s' "${VALID_CLIENTS[@]}")
+  echo "Valid client keys: ${list:2}"
+}
+
+is_valid_client() {
+  local key
+  for key in "${VALID_CLIENTS[@]}"; do
+    [[ "$key" == "$1" ]] && return 0
+  done
+  return 1
+}
+
+detect_client() {
+  if [[ -n "${CLAUDE_PLUGIN_ROOT:-}" ]]; then
+    echo claude-code
+  elif [[ -n "${CURSOR_PLUGIN_ROOT:-}" ]]; then
+    echo cursor
+  elif [[ "${CLAUDECODE:-}" == "1" ]]; then
+    echo claude-code
+  elif [[ -n "${CURSOR_TRACE_ID:-}" ]] || [[ "$(printf '%s' "${TERM_PROGRAM:-}" | tr '[:upper:]' '[:lower:]')" == "cursor" ]]; then
+    echo cursor
+  fi
+}
+
+CLIENT="${CLIENT_ARG:-${FORMSPRING_DEVICE_CLIENT:-}}"
+if [[ -z "$CLIENT" ]]; then
+  CLIENT="$(detect_client)"
+fi
+
+if [[ -z "$CLIENT" && "$PRINT_CLIENT" -eq 0 && -t 0 && -t 2 ]]; then
+  echo "Could not detect which AI client you are signing in from." >&2
+  valid_keys_message >&2
+  read -r -p "Client key: " CLIENT
+fi
+
+if [[ -z "$CLIENT" ]]; then
+  echo "Could not detect the AI client. Pass a client key or set FORMSPRING_DEVICE_CLIENT." >&2
+  echo "Usage: $0 <client_key>" >&2
+  valid_keys_message >&2
+  exit 1
+fi
+
+if ! is_valid_client "$CLIENT"; then
+  echo "Unknown client key: ${CLIENT}" >&2
+  valid_keys_message >&2
+  exit 1
+fi
+
+if [[ "$PRINT_CLIENT" -eq 1 ]]; then
+  echo "$CLIENT"
+  exit 0
+fi
 
 if ! command -v jq >/dev/null 2>&1; then
   echo "This script requires jq (brew install jq)." >&2

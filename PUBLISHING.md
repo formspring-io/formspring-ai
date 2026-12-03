@@ -12,7 +12,7 @@ Repository: `https://github.com/formspring-io/formspring-ai.git`
 - [ ] Confirm `mcp.json` (Cursor) uses only `${env:FORMSPRING_TOKEN}`
 - [ ] Confirm `.mcp.json` (Claude Code plugin) uses only `${user_config.formspring_token}`
 - [ ] Confirm Claude Code manual instructions in README use `${FORMSPRING_TOKEN}` / `$FORMSPRING_TOKEN` (never `${env:` or `${user_config`)
-- [ ] Tag release `v1.2.4` and push `main`
+- [ ] Tag release `v1.2.5` and push `main`
 
 ## Claude Code
 
@@ -23,7 +23,7 @@ Repository: `https://github.com/formspring-io/formspring-ai.git`
    - `/mcp` → `formspring` connected
    - `/formspring:verify-setup`
    - `/formspring:create-form` or *List my forms.*
-   - `list_templates` with `product: form`
+   - `list-templates-tool` with `product: form`
 4. Submit: [claude.ai/settings/plugins/submit](https://claude.ai/settings/plugins/submit)
 
 ## Cursor marketplace
@@ -37,7 +37,7 @@ Repository: `https://github.com/formspring-io/formspring-ai.git`
 
    Reload Cursor; **Settings → MCP** → `formspring` on.
 
-3. Smoke: device-auth or env token, *List my forms.*, `/formspring:verify-setup` (via chat paste if no slash commands), `list_templates` with `product: form`.
+3. Smoke: device-auth or env token, *List my forms.*, `/formspring:verify-setup` (via chat paste if no slash commands), `list-templates-tool` with `product: form`.
 
 ## Team marketplaces
 
@@ -57,6 +57,6 @@ After publication, ensure these reference the plugin repo:
 | --- | --- |
 | `/formspring:verify-setup` | Team, plan, busiest form, 5 submission rows |
 | List my forms. | Non-empty or empty list JSON |
-| list_templates product form | Template keys returned |
-| Create contact form from template contact | `create_form` succeeds |
+| list-templates-tool product form | Template keys returned |
+| Create contact form from template contact | `create-form-tool` succeeds |
 | `/formspring:webhook-health` | Delivery summary (Pro+) |

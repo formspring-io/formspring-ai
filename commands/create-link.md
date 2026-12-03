@@ -10,6 +10,6 @@ Prerequisites: MCP `formspring` connected; token has `links:read` and `links:wri
 ## Steps
 
 1. Collect destination URL, desired slug (optional), label, and expiry if any.
-2. `create_link` with destination and options.
+2. `create-link-tool` with destination and options.
 3. Return short URL and QR guidance from the response.
-4. For traffic review later, use `link-traffic-snapshot` or `list_links`.
+4. For traffic review later, use `link-traffic-snapshot` or `list-links-tool`.

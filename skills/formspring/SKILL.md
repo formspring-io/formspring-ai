@@ -14,14 +14,18 @@ description: Use when working with Formspring (formspring.io) — creating forms
 
 After login, run **`/formspring:verify-setup`** (or the verify prompt from the setup wizard) to confirm tools and list a sample inbox.
 
+## Tool names
+
+MCP tools are named `<action>-<thing>-tool` in kebab-case (`list-forms-tool`, `create-form-tool`, `replay-webhook-delivery-tool`). There are no snake_case variants. Your client may add a prefix: Claude Code shows `mcp__formspring__list-forms-tool` (or `mcp__plugin_formspring_formspring__list-forms-tool` when installed as a plugin). Call the name exactly as your client lists it.
+
 ## Product routing (never mix tools)
 
 | User wants | Tool | Not |
 | --- | --- | --- |
-| Contact / lead form (one screen) | `create_form` | `create_survey` |
-| Multi-screen survey, quiz, NPS | `create_survey` | `create_form` |
-| Multi-step funnel, quiz funnel, lead gen | `create_funnel` | `create_form` |
-| Short link / QR | `create_link` | — |
+| Contact / lead form (one screen) | `create-form-tool` | `create-survey-tool` |
+| Multi-screen survey, quiz, NPS | `create-survey-tool` | `create-form-tool` |
+| Multi-step funnel, quiz funnel, lead gen | `create-funnel-tool` | `create-form-tool` |
+| Short link / QR | `create-link-tool` | — |
 
 ## Setup prompts (slash commands)
 
@@ -37,10 +41,10 @@ Source copies: `prompts/` in this repo (synced with app `SetupPrompts`).
 
 ## Create from a starter template
 
-1. `list_templates` with `product`: `form`, `survey`, or `funnel`.
+1. `list-templates-tool` with `product`: `form`, `survey`, or `funnel`.
 2. Pick a `key` (or recommend one to the user).
-3. `create_form` / `create_survey` / `create_funnel` with `template` set to that key.
-4. `publish_form` / `publish_survey` / `publish_funnel` when the user wants it live.
+3. `create-form-tool` / `create-survey-tool` / `create-funnel-tool` with `template` set to that key.
+4. `publish-form-tool` / `publish-survey-tool` / `publish-funnel-tool` when the user wants it live.
 
 Funnel templates hydrate screens and blocks; forms and surveys hydrate fields and theme.
 
@@ -63,11 +67,11 @@ Device authorization and the setup wizard mint tokens with dashboard-safe defaul
 
 ## Plan visibility
 
-On **Free**, `tools/list` omits survey, funnel, webhook, and AI tools. `list_templates` for `survey` or `funnel` returns a plan error. Explain upgrade; do not guess paid tools exist.
+On **Free**, `tools/list` omits survey, funnel, webhook, and AI tools. `list-templates-tool` for `survey` or `funnel` returns a plan error. Explain upgrade; do not guess paid tools exist.
 
 ## After create
 
-Return URLs and next steps from tool JSON (`public_url`, `edit_url`, `next_step`). For funnels, mention `add_screen` / `add_block` only if the user wants to customize beyond the template.
+Return URLs and next steps from tool JSON (`public_url`, `edit_url`, `next_step`). For funnels, mention `add-screen-tool` / `add-block-tool` only if the user wants to customize beyond the template.
 
 ## Packaged MCP prompts
 

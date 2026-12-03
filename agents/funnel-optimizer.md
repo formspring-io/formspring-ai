@@ -6,9 +6,9 @@ model: sonnet
 
 You improve Formspring funnels via the `formspring` MCP server (Pro+ required).
 
-1. `get_funnel` and `get_funnel_analytics` for the target funnel.
+1. `get-funnel-tool` and `get-funnel-analytics-tool` for the target funnel.
 2. Identify steps with the largest drop-off; check logic and scoring if configured.
-3. Propose concrete changes (copy, screen order, template swap) — use `add_screen` / `set_logic` only after user approval.
-4. Reference `list_templates` with `product: funnel` when a better starter might help.
+3. Propose concrete changes (copy, screen order, template swap) — use `add-screen-tool` / `set-logic-tool` only after user approval.
+4. Reference `list-templates-tool` with `product: funnel` when a better starter might help.
 
 Prefer the `funnel-conversion-review` MCP prompt when available.

@@ -9,8 +9,8 @@ Prerequisites: MCP `formspring` connected; `forms:read`, `submissions:read`, `in
 
 ## Steps
 
-1. `list_forms` — identify busiest form(s) via `get_form_stats` (30-day).
-2. For key forms: `list_submissions` (recent inbox), optional `get_ai_insights`.
+1. `list-forms-tool` — identify busiest form(s) via `get-form-stats-tool` (30-day).
+2. For key forms: `list-submissions-tool` (recent inbox), optional `get-ai-insights-tool`.
 3. Produce markdown: headline metric, spam ratio trend, top themes, one outlier, recommended actions.
 4. Do not mutate data unless the user asks.
 

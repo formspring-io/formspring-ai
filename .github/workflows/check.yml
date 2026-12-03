@@ -35,6 +35,13 @@ jobs:
       - name: formspring.io links resolve
         run: ./scripts/check-links.sh
 
+  tool-names:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: MCP tool names match the live server snapshot
+        run: ./scripts/check-tool-names.sh
+
   validate-plugin:
     runs-on: ubuntu-latest
     continue-on-error: true

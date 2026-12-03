@@ -9,8 +9,8 @@ Prerequisites: MCP `formspring` connected; **Pro+** plan; `funnels:read`, `funne
 
 ## Steps
 
-1. Identify the funnel (`list_funnels` or user-provided slug).
-2. `get_funnel_analytics` and `list_funnel_sessions` as needed.
+1. Identify the funnel (`list-funnels-tool` or user-provided slug).
+2. `get-funnel-analytics-tool` and `list-funnel-sessions-tool` as needed.
 3. Highlight drop-off steps, completion rate, and outliers.
 4. Recommend copy, logic, or template changes — mutate only after user approval.
 

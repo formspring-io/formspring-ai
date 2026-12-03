@@ -1,6 +1,6 @@
 ---
 name: formspring-templates
-description: Formspring template discovery and create-from-template flow via list_templates and create_* tools. Use when the user wants a starter template, gallery pick, NPS/contact template, or funnel template key.
+description: Formspring template discovery and create-from-template flow via list-templates-tool and the create-*-tool tools. Use when the user wants a starter template, gallery pick, NPS/contact template, or funnel template key.
 ---
 
 # Formspring templates
@@ -12,22 +12,22 @@ User says: "from a template", "starter", "NPS survey", "contact form template", 
 ## Flow
 
 ```
-list_templates(product=form|survey|funnel)
+list-templates-tool(product=form|survey|funnel)
   → optional category or search
   → user/agent picks key
-create_*(template=key, name=...)
-  → publish_* when ready
+create-*-tool(template=key, name=...)
+  → publish-*-tool when ready
 ```
 
 ## Examples
 
-**Form:** `list_templates` → `product: form`, `search: contact` → `create_form` with `template: contact`.
+**Form:** `list-templates-tool` → `product: form`, `search: contact` → `create-form-tool` with `template: contact`.
 
-**Survey:** `list_templates` → `product: survey`, `search: nps` → `create_survey` with `template: nps`.
+**Survey:** `list-templates-tool` → `product: survey`, `search: nps` → `create-survey-tool` with `template: nps`.
 
-**Funnel:** `list_templates` → `product: funnel` → `create_funnel` with `template: b2b-saas-demo` (hydrates screens/blocks).
+**Funnel:** `list-templates-tool` → `product: funnel` → `create-funnel-tool` with `template: b2b-saas-demo` (hydrates screens/blocks).
 
 ## Errors
 
-- Unknown `template` key → re-run `list_templates` for that product; do not invent keys.
+- Unknown `template` key → re-run `list-templates-tool` for that product; do not invent keys.
 - Plan errors on survey/funnel → team needs Pro+ for those products.

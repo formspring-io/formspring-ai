@@ -1,8 +1,8 @@
 {
   "name": "formspring",
   "displayName": "Formspring",
-  "description": "Create and manage Formspring forms, surveys, funnels, links, and automations from Cursor via the Formspring MCP server.",
-  "version": "1.2.5",
+  "description": "Manage Formspring forms, surveys, funnels, links, automations, bookings, feedback boards, knowledge base, link-in-bio, polls, and Response Desk from Cursor via the Formspring MCP server.",
+  "version": "1.2.6",
   "author": {
     "name": "Formspring",
     "url": "https://formspring.io"
@@ -16,6 +16,14 @@
     "forms",
     "surveys",
     "funnels",
+    "links",
+    "automations",
+    "bookings",
+    "feedback",
+    "knowledge-base",
+    "link-in-bio",
+    "polls",
+    "help-desk",
     "mcp",
     "lead-gen",
     "submissions"

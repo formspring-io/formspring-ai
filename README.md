@@ -2,7 +2,7 @@
 
 Official **Cursor** and **Claude Code** plugins that connect your AI assistant to [Formspring](https://formspring.io) through the hosted MCP server.
 
-Create forms, surveys, funnels, and short links; triage submissions; audit webhooks; and run packaged workflows — without leaving the editor.
+Work with every Formspring product — forms, surveys, funnels, short links, automations, bookings, feedback boards, knowledge base, link-in-bio pages, polls, and the Response Desk. Triage submissions, audit webhooks, and run packaged workflows without leaving the editor.
 
 ## Install
 
@@ -102,11 +102,11 @@ You should see workspace forms via MCP. For a full connection check (team, plan,
 | Piece | Purpose |
 | --- | --- |
 | `mcp.json` / `.mcp.json` | Remote MCP server + auth (Cursor / Claude Code plugin) |
-| `skills/` | Product routing + templates + setup flow |
+| `skills/` | Routing for all 11 products (forms, surveys, funnels, links, automations, bookings, feedback, knowledge, link-in-bio, polls, Response Desk) + templates + setup flow |
 | `commands/` | Slash workflows (login, verify, inbox, webhooks, create, …) |
 | `prompts/` | Setup prompt text (synced with app wizard) |
 | `agents/` | Triage, webhooks, funnels, form drafting |
-| `rules/` | Cursor product-routing rule (`.mdc`) |
+| `rules/` | Cursor product-routing rule (`.mdc`), same 11 products |
 | `scripts/device-auth.sh` | Browser sign-in for plugins |
 
 Server capabilities (tools, resources, prompts): [formspring.io/docs/mcp/overview](https://formspring.io/docs/mcp/overview)

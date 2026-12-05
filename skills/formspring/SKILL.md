@@ -1,6 +1,6 @@
 ---
 name: formspring
-description: Use when working with Formspring (formspring.io) — creating forms, surveys, funnels, short links, automations, triaging submissions, webhooks, or AI insights via MCP. Triggers on Formspring, MCP formspring server, create form/survey/funnel from chat, list submissions, publish form, device login, verify MCP setup.
+description: Use when working with Formspring (formspring.io) via MCP — forms, surveys, funnels, short links/QR, automations, booking pages and appointments, feedback boards/roadmap/changelog, knowledge base/help center articles, link-in-bio pages, polls and live poll events/audience Q&A, Response Desk/help desk threads, macros and labels, submissions, webhooks, AI insights. Triggers on Formspring, MCP formspring server, create form/survey/funnel/booking page/feedback board/help center article/bio page/poll from chat, list submissions or appointments or desk threads, publish, device login, verify MCP setup.
 ---
 
 # Formspring agent skill
@@ -20,12 +20,21 @@ MCP tools are named `<action>-<thing>-tool` in kebab-case (`list-forms-tool`, `c
 
 ## Product routing (never mix tools)
 
-| User wants | Tool | Not |
-| --- | --- | --- |
-| Contact / lead form (one screen) | `create-form-tool` | `create-survey-tool` |
-| Multi-screen survey, quiz, NPS | `create-survey-tool` | `create-form-tool` |
-| Multi-step funnel, quiz funnel, lead gen | `create-funnel-tool` | `create-form-tool` |
-| Short link / QR | `create-link-tool` | — |
+One row per Formspring product. Start with the listed tool; never build one product with another product's tool. Minimum calls list required arguments only; see [products.md](products.md) for follow-up tools.
+
+| Product | User wants | Start with | Minimum call | Not |
+| --- | --- | --- | --- | --- |
+| `forms` | Contact / lead form (one screen) | `create-form-tool` | `{name}` or `{template}` | `create-survey-tool` |
+| `surveys` | Multi-screen survey, quiz, NPS | `create-survey-tool` | `{name}` | `create-form-tool` |
+| `funnels` | Multi-step funnel, quiz funnel, lead gen | `create-funnel-tool` | `{name}` or `{template}` | `create-form-tool` |
+| `links` | Short link / QR code | `create-link-tool` | `{target_url}` | `create-bio-page-tool` |
+| `automations` | Run steps on a submission, booking or workspace event | `create-automation-tool`, `list-automation-runs-tool` | `{name, form_id}` or `{name, target_type: "workspace"}`; runs: `{automation_id}` | — |
+| `bookings` | Booking / scheduling page, appointments | `create-booking-page-tool`, `list-booking-pages-tool`, `list-booking-appointments-tool` | `{title, duration_minutes}`; lists take no required args | `create-form-tool`, `create-link-tool` |
+| `feedback` | Feedback board, ideas portal, roadmap, changelog | `create-feedback-board-tool`, `create-feedback-post-tool`, `list-feedback-inbox-tool` | `{name}`; post: `{board_public_id, title}`; inbox: `{board_public_id}` | `create-form-tool`, `create-poll-tool` |
+| `knowledge` | Knowledge base, help center, help articles | `create-help-center-tool`, `create-knowledge-collection-tool`, `create-knowledge-article-tool` | center / collection: `{name}`; article: no required args (pass `title`, `body`) | `create-form-tool` |
+| `link-in-bio` | Link-in-bio profile page | `create-bio-page-tool`, `list-bio-pages-tool` | no required args | `create-link-tool`, `create-form-tool` |
+| `polls` | Single-question poll; live poll event with join code, Q&A | `create-poll-tool`, `create-poll-event-tool` | `{name}` (both) | `create-form-tool`, `create-survey-tool` |
+| `response-desk` | Response Desk / help desk threads, macros, labels | `list-desk-threads-tool`, `list-desk-macros-tool`, `list-desk-labels-tool` | no required args; run a macro: `run-desk-macro-tool` `{thread_id, macro_id}` | `list-submissions-tool` |
 
 ## Setup prompts (slash commands)
 
@@ -41,10 +50,10 @@ Source copies: `prompts/` in this repo (synced with app `SetupPrompts`).
 
 ## Create from a starter template
 
-1. `list-templates-tool` with `product`: `form`, `survey`, or `funnel`.
+1. `list-templates-tool` with `product`: `form`, `survey`, `funnel`, or `poll`.
 2. Pick a `key` (or recommend one to the user).
-3. `create-form-tool` / `create-survey-tool` / `create-funnel-tool` with `template` set to that key.
-4. `publish-form-tool` / `publish-survey-tool` / `publish-funnel-tool` when the user wants it live.
+3. `create-form-tool` / `create-survey-tool` / `create-funnel-tool` / `create-poll-tool` with `template` set to that key.
+4. `publish-form-tool` / `publish-survey-tool` / `publish-funnel-tool` / `publish-poll-tool` when the user wants it live.
 
 Funnel templates hydrate screens and blocks; forms and surveys hydrate fields and theme.
 
@@ -54,12 +63,20 @@ Read + triage on any plan:
 
 `forms:read`, `submissions:read`, `submissions:write`, `links:read`, `automations:read`
 
-Add when the user needs writes or Pro+ products:
+Add per product when the user needs it:
 
-- `forms:write`, `webhooks:read` / `webhooks:write` (Pro+)
-- `surveys:read`, `surveys:write` (Pro+)
-- `funnels:read`, `funnels:write`, `funnels:publish` (Pro+)
-- `insights:read` (Pro+)
+- Forms: `forms:write`; webhooks: `webhooks:read` / `webhooks:write`
+- Surveys: `surveys:read`, `surveys:write`
+- Funnels: `funnels:read`, `funnels:write`, `funnels:publish`
+- Links: `links:write`, `links:analytics:read`
+- Automations: `automations:write`, `automations:run`
+- Bookings: `bookings:read`, `bookings:write`, `bookings:publish`, `bookings:delete`
+- Feedback: `feedback:read`, `feedback:write`, `feedback:moderate`, `feedback:publish`, `feedback:delete`
+- Knowledge: `knowledge:read`, `knowledge:write`
+- Link-in-bio: `bio:read`, `bio:write`, `bio:analytics:read`
+- Polls: `polls:read`, `polls:write`, `polls:publish`, `polls:present`
+- Response Desk: `desk:read`, `desk:reply`, `desk:assign`, `desk:admin`
+- AI insights: `insights:read`
 
 Avoid `tokens:write` unless the user explicitly needs to mint tokens via MCP.
 
@@ -67,7 +84,13 @@ Device authorization and the setup wizard mint tokens with dashboard-safe defaul
 
 ## Plan visibility
 
-On **Free**, `tools/list` omits survey, funnel, webhook, and AI tools. `list-templates-tool` for `survey` or `funnel` returns a plan error. Explain upgrade; do not guess paid tools exist.
+`tools/list` only shows tools the workspace plan includes:
+
+- **Free:** forms, links, link-in-bio and polls. Survey, funnel, booking, feedback, webhook, AI, knowledge and Response Desk tools are hidden. `list-templates-tool` for `survey` or `funnel` returns a plan error.
+- **Pro / Team:** adds surveys, funnels, bookings, feedback, webhooks and AI insights.
+- **Scale:** adds the knowledge base (help centers) and the Response Desk.
+
+Explain the upgrade; do not guess paid tools exist.
 
 ## After create
 

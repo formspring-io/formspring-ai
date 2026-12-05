@@ -9,13 +9,20 @@ When the Formspring MCP server is connected:
 
 Tool names are kebab-case `<action>-<thing>-tool` (for example `list-forms-tool`); the client may prefix them (for example `mcp__formspring__`). There are no snake_case variants.
 
-| User wants | MCP tool | Do not use |
-| --- | --- | --- |
-| Contact / lead form (one screen) | `create-form-tool` | `create-survey-tool`, `create-funnel-tool` |
-| Multi-screen survey, quiz, NPS | `create-survey-tool` | `create-form-tool` |
-| Multi-step funnel, quiz funnel | `create-funnel-tool` | `create-form-tool` |
-| Short link / QR | `create-link-tool` | — |
+| Product | User wants | MCP tool | Do not use |
+| --- | --- | --- | --- |
+| `forms` | Contact / lead form (one screen) | `create-form-tool` | `create-survey-tool`, `create-funnel-tool` |
+| `surveys` | Multi-screen survey, quiz, NPS | `create-survey-tool` | `create-form-tool` |
+| `funnels` | Multi-step funnel, quiz funnel | `create-funnel-tool` | `create-form-tool` |
+| `links` | Short link / QR | `create-link-tool` | `create-bio-page-tool` |
+| `automations` | Steps on a submission, booking or workspace event | `create-automation-tool`, `list-automation-runs-tool` | — |
+| `bookings` | Booking / scheduling page, appointments | `create-booking-page-tool`, `list-booking-pages-tool`, `list-booking-appointments-tool` | `create-form-tool`, `create-link-tool` |
+| `feedback` | Feedback board, ideas portal, roadmap | `create-feedback-board-tool`, `create-feedback-post-tool`, `list-feedback-inbox-tool` | `create-form-tool`, `create-poll-tool` |
+| `knowledge` | Knowledge base, help center articles | `create-help-center-tool`, `create-knowledge-collection-tool`, `create-knowledge-article-tool` | `create-form-tool` |
+| `link-in-bio` | Link-in-bio profile page | `create-bio-page-tool`, `list-bio-pages-tool` | `create-link-tool`, `create-form-tool` |
+| `polls` | Single-question poll; live poll event / Q&A | `create-poll-tool`, `create-poll-event-tool` | `create-form-tool`, `create-survey-tool` |
+| `response-desk` | Response Desk / help desk threads, macros, labels | `list-desk-threads-tool`, `list-desk-macros-tool`, `list-desk-labels-tool` | `list-submissions-tool` |
 
-- Discover starters with `list-templates-tool` (`product`: `form`, `survey`, or `funnel`).
-- On **Free** plans, survey/funnel/webhook/AI tools may be hidden — explain Pro+ instead of inventing tools.
+- Discover starters with `list-templates-tool` (`product`: `form`, `survey`, `funnel`, or `poll`).
+- On **Free** plans, survey, funnel, booking, feedback, webhook and AI tools are hidden (Pro+); knowledge base and Response Desk tools need **Scale**. Explain the upgrade instead of inventing tools.
 - Customer-facing copy: say **Formspring** only; do not expose internal stack or codenames.

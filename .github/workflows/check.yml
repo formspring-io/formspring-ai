@@ -42,6 +42,13 @@ jobs:
       - name: MCP tool names match the live server snapshot
         run: ./scripts/check-tool-names.sh
 
+  product-coverage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Skill and Cursor rule route every Formspring product
+        run: ./scripts/check-product-coverage.sh
+
   validate-plugin:
     runs-on: ubuntu-latest
     continue-on-error: true

@@ -28,6 +28,7 @@ Client keys must match `config/mcp_clients.php` in the Formspring app (`cursor`,
 ./scripts/check-device-client.sh
 ./scripts/check-links.sh
 ./scripts/check-tool-names.sh
+./scripts/check-product-coverage.sh
 ./scripts/check-setup-prompts-sync.sh   # requires sibling pixel-forms checkout
 claude plugin validate . --strict
 ```
@@ -37,6 +38,8 @@ claude plugin validate . --strict
 ```bash
 FORMSPRING_TOKEN=... ./scripts/check-tool-names.sh --refresh
 ```
+
+**Product coverage:** `scripts/check-product-coverage.sh` fails when a product slug in `scripts/data/products.txt` has no routing row (`| \`slug\` | … |`) in `skills/formspring/SKILL.md` or `rules/formspring-product-routing.mdc`. When formspring.io adds a product, run it with `--live` to diff the list against the site's `/products/*` links, then add the slug and its rows.
 
 Never commit API tokens. Token placeholder syntax per client:
 

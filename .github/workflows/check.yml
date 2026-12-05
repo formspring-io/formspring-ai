@@ -72,9 +72,9 @@ jobs:
           for f in verify.md inbox.md webhooks.md triage-spam-setup.md integrations.md; do
             test -s "prompts/${f}"
           done
-          grep -q 'list_forms' prompts/verify.md
+          grep -q 'list-forms-tool' prompts/verify.md
           grep -q 'folder: "spam"' prompts/triage-spam-setup.md
-          grep -q 'get_framework_integration_catalog' prompts/integrations.md
+          grep -q 'get-framework-integration-catalog-tool' prompts/integrations.md
 
   prompt-sync:
     runs-on: ubuntu-latest

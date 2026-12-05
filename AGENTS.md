@@ -33,7 +33,7 @@ Client keys must match `config/mcp_clients.php` in the Formspring app (`cursor`,
 claude plugin validate . --strict
 ```
 
-**MCP tool names:** the server exposes kebab-case names with a `-tool` suffix (`list-forms-tool`), never snake_case. `scripts/check-tool-names.sh` checks every backticked tool name in `commands/`, `agents/`, `skills/`, `rules/` against `scripts/data/mcp-tools.txt`. When the server adds or renames tools, refresh the snapshot with a token (the token is only used for the request and never written):
+**MCP tool names:** the server exposes kebab-case names with a `-tool` suffix (`list-forms-tool`), never snake_case. `scripts/check-tool-names.sh` checks every backticked tool name in `commands/`, `agents/`, `skills/`, `rules/`, `prompts/` against `scripts/data/mcp-tools.txt`. When the server adds or renames tools, refresh the snapshot with a token (the token is only used for the request and never written):
 
 ```bash
 FORMSPRING_TOKEN=... ./scripts/check-tool-names.sh --refresh

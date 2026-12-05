@@ -3,7 +3,7 @@
 #
 # The Formspring MCP server names every tool in kebab-case with a "-tool" suffix
 # (`list-forms-tool`). Older docs used snake_case (`list_forms`), which agents then
-# failed to call. This check fails when, in commands/ agents/ skills/ rules/:
+# failed to call. This check fails when, in commands/ agents/ skills/ rules/ prompts/:
 #   - a backticked snake_case token (`verb_noun`) equals a snapshot tool once
 #     "_" -> "-" and "-tool" are applied (i.e. the old wrong spelling), or
 #   - a backticked `*-tool` name is not in the snapshot (typo or removed tool).
@@ -49,7 +49,7 @@ fi
 
 [ -s "$SNAPSHOT" ] || { echo "missing snapshot $SNAPSHOT" >&2; exit 1; }
 
-files=$(git ls-files 'commands/*' 'agents/*' 'skills/*' 'skills/**' 'rules/*' | sort -u)
+files=$(git ls-files 'commands/*' 'agents/*' 'skills/*' 'skills/**' 'rules/*' 'prompts/*' | sort -u)
 fail=0
 
 # snake_case spelling of every snapshot tool: list-forms-tool -> list_forms

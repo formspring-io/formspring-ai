@@ -20,21 +20,21 @@ MCP tools are named `<action>-<thing>-tool` in kebab-case (`list-forms-tool`, `c
 
 ## Product routing (never mix tools)
 
-One row per Formspring product. Start with the listed tool; never build one product with another product's tool. Minimum calls list required arguments only; see [products.md](products.md) for follow-up tools.
+One row per Formspring product. Start with the listed tool (or run the product's slash command); never build one product with another product's tool. Minimum calls list required arguments only; see [products.md](products.md) for follow-up tools.
 
-| Product | User wants | Start with | Minimum call | Not |
-| --- | --- | --- | --- | --- |
-| `forms` | Contact / lead form (one screen) | `create-form-tool` | `{name}` or `{template}` | `create-survey-tool` |
-| `surveys` | Multi-screen survey, quiz, NPS | `create-survey-tool` | `{name}` | `create-form-tool` |
-| `funnels` | Multi-step funnel, quiz funnel, lead gen | `create-funnel-tool` | `{name}` or `{template}` | `create-form-tool` |
-| `links` | Short link / QR code | `create-link-tool` | `{target_url}` | `create-bio-page-tool` |
-| `automations` | Run steps on a submission, booking or workspace event | `create-automation-tool`, `list-automation-runs-tool` | `{name, form_id}` or `{name, target_type: "workspace"}`; runs: `{automation_id}` | — |
-| `bookings` | Booking / scheduling page, appointments | `create-booking-page-tool`, `list-booking-pages-tool`, `list-booking-appointments-tool` | `{title, duration_minutes}`; lists take no required args | `create-form-tool`, `create-link-tool` |
-| `feedback` | Feedback board, ideas portal, roadmap, changelog | `create-feedback-board-tool`, `create-feedback-post-tool`, `list-feedback-inbox-tool` | `{name}`; post: `{board_public_id, title}`; inbox: `{board_public_id}` | `create-form-tool`, `create-poll-tool` |
-| `knowledge` | Knowledge base, help center, help articles | `create-help-center-tool`, `create-knowledge-collection-tool`, `create-knowledge-article-tool` | center / collection: `{name}`; article: no required args (pass `title`, `body`) | `create-form-tool` |
-| `link-in-bio` | Link-in-bio profile page | `create-bio-page-tool`, `list-bio-pages-tool` | no required args | `create-link-tool`, `create-form-tool` |
-| `polls` | Single-question poll; live poll event with join code, Q&A | `create-poll-tool`, `create-poll-event-tool` | `{name}` (both) | `create-form-tool`, `create-survey-tool` |
-| `response-desk` | Response Desk / help desk threads, macros, labels | `list-desk-threads-tool`, `list-desk-macros-tool`, `list-desk-labels-tool` | no required args; run a macro: `run-desk-macro-tool` `{thread_id, macro_id}` | `list-submissions-tool` |
+| Product | User wants | Start with | Minimum call | Not | Command |
+| --- | --- | --- | --- | --- | --- |
+| `forms` | Contact / lead form (one screen) | `create-form-tool` | `{name}` or `{template}` | `create-survey-tool` | `/formspring:create-form`, `/formspring:inbox-snapshot` |
+| `surveys` | Multi-screen survey, quiz, NPS | `create-survey-tool` | `{name}` | `create-form-tool` | `/formspring:create-survey` |
+| `funnels` | Multi-step funnel, quiz funnel, lead gen | `create-funnel-tool` | `{name}` or `{template}` | `create-form-tool` | `/formspring:create-funnel`, `/formspring:funnel-conversion-review` |
+| `links` | Short link / QR code | `create-link-tool` | `{target_url}` | `create-bio-page-tool` | `/formspring:create-link`, `/formspring:link-traffic-snapshot` |
+| `automations` | Run steps on a submission, booking or workspace event | `create-automation-tool`, `list-automation-runs-tool` | `{name, form_id}` or `{name, target_type: "workspace"}`; runs: `{automation_id}` | — | `/formspring:automation-health` |
+| `bookings` | Booking / scheduling page, appointments | `create-booking-page-tool`, `list-booking-pages-tool`, `list-booking-appointments-tool` | `{title, duration_minutes}`; lists take no required args | `create-form-tool`, `create-link-tool` | `/formspring:create-booking-page` |
+| `feedback` | Feedback board, ideas portal, roadmap, changelog | `create-feedback-board-tool`, `create-feedback-post-tool`, `list-feedback-inbox-tool` | `{name}`; post: `{board_public_id, title}`; inbox: `{board_public_id}` | `create-form-tool`, `create-poll-tool` | `/formspring:feedback-triage` |
+| `knowledge` | Knowledge base, help center, help articles | `create-help-center-tool`, `create-knowledge-collection-tool`, `create-knowledge-article-tool` | center / collection: `{name}`; article: no required args (pass `title`, `body`) | `create-form-tool` | `/formspring:knowledge-gaps` |
+| `link-in-bio` | Link-in-bio profile page | `create-bio-page-tool`, `list-bio-pages-tool` | no required args | `create-link-tool`, `create-form-tool` | `/formspring:create-bio-page` |
+| `polls` | Single-question poll; live poll event with join code, Q&A | `create-poll-tool`, `create-poll-event-tool` | `{name}` (both) | `create-form-tool`, `create-survey-tool` | `/formspring:create-poll` |
+| `response-desk` | Response Desk / help desk threads, macros, labels | `list-desk-threads-tool`, `list-desk-macros-tool`, `list-desk-labels-tool` | no required args; run a macro: `run-desk-macro-tool` `{thread_id, macro_id}` | `list-submissions-tool` | `/formspring:desk-snapshot` |
 
 ## Setup prompts (slash commands)
 

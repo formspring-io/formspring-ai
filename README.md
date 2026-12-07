@@ -43,7 +43,25 @@ Enable the plugin and complete the `formspring_token` prompt (or run `/formsprin
 
 **Dev:** `claude --plugin-dir /path/to/formspring-ai` then `/reload-plugins`.
 
-**Slash commands:** `/formspring:login`, `/formspring:verify-setup`, `/formspring:inbox-snapshot`, `/formspring:webhook-health`, `/formspring:triage-spam`, `/formspring:integration-brief`, plus create/audit workflows under `/formspring:*`.
+**Slash commands** (every Formspring product has at least one):
+
+| Product | Commands |
+| --- | --- |
+| Setup | `/formspring:login`, `/formspring:verify-setup`, `/formspring:integration-brief` |
+| Forms | `/formspring:create-form`, `/formspring:inbox-snapshot`, `/formspring:weekly-digest`, `/formspring:triage-spam`, `/formspring:draft-autoresponder` |
+| Webhooks | `/formspring:webhook-health`, `/formspring:audit-webhooks` |
+| Surveys | `/formspring:create-survey` |
+| Funnels | `/formspring:create-funnel`, `/formspring:funnel-conversion-review` |
+| Links | `/formspring:create-link`, `/formspring:link-traffic-snapshot` |
+| Automations | `/formspring:automation-health` |
+| Bookings | `/formspring:create-booking-page` |
+| Feedback | `/formspring:feedback-triage` |
+| Knowledge base | `/formspring:knowledge-gaps` |
+| Link-in-bio | `/formspring:create-bio-page` |
+| Polls | `/formspring:create-poll` |
+| Response Desk | `/formspring:desk-snapshot` |
+
+Commands that change or publish anything show a plan first and wait for your confirmation.
 
 ### 4. Cursor
 

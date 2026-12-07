@@ -8,13 +8,13 @@ Repository: `https://github.com/formspring-io/formspring-ai.git`
 - [ ] `./scripts/check-docs.sh`
 - [ ] `./scripts/check-device-client.sh`
 - [ ] `./scripts/check-tool-names.sh`
-- [ ] `./scripts/check-product-coverage.sh` (add `--live` to diff `scripts/data/products.txt` against formspring.io)
+- [ ] `./scripts/check-product-coverage.sh` (add `--live` to diff `scripts/data/products.txt` against formspring.io; `--self-test` for the negative test)
 - [ ] `./scripts/check-setup-prompts-sync.sh` (with `pixel-forms` checked out beside this repo; uses `php artisan mcp:export-setup-prompts --check`)
 - [ ] `claude plugin validate . --strict` (Claude Code CLI installed)
 - [ ] Confirm `mcp.json` (Cursor) uses only `${env:FORMSPRING_TOKEN}`
 - [ ] Confirm `.mcp.json` (Claude Code plugin) uses only `${user_config.formspring_token}`
 - [ ] Confirm Claude Code manual instructions in README use `${FORMSPRING_TOKEN}` / `$FORMSPRING_TOKEN` (never `${env:` or `${user_config`)
-- [ ] Tag release `v1.2.7` and push `main`
+- [ ] Tag release `v1.2.8` and push `main`
 
 ## Claude Code
 

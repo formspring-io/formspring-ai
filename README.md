@@ -2,7 +2,7 @@
 
 Official **Cursor** and **Claude Code** plugins that connect your AI assistant to [Formspring](https://formspring.io) through the hosted MCP server.
 
-Work with every Formspring product — forms, surveys, funnels, short links, automations, bookings, feedback boards, knowledge base, link-in-bio pages, polls, and the Response Desk. Triage submissions, audit webhooks, and run packaged workflows without leaving the editor.
+Work with every Formspring product — forms, surveys, funnels, short links, automations, bookings, feedback boards, knowledge base, link-in-bio pages, polls, and the Response Desk, plus Contacts (CRM) and agency mode. Triage submissions, audit webhooks, and run packaged workflows without leaving the editor.
 
 ## Install
 
@@ -60,6 +60,8 @@ Enable the plugin and complete the `formspring_token` prompt (or run `/formsprin
 | Link-in-bio | `/formspring:create-bio-page` |
 | Polls | `/formspring:create-poll` |
 | Response Desk | `/formspring:desk-snapshot` |
+| Contacts (CRM) | `/formspring:contact-360 <email or name>` |
+| Agency mode | `/formspring:agency-snapshot` |
 
 Commands that change or publish anything show a plan first and wait for your confirmation.
 

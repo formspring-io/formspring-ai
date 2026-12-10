@@ -1,6 +1,6 @@
 ---
 name: formspring
-description: Use when working with Formspring (formspring.io) via MCP — forms, surveys, funnels, short links/QR, automations, booking pages and appointments, feedback boards/roadmap/changelog, knowledge base/help center articles, link-in-bio pages, polls and live poll events/audience Q&A, Response Desk/help desk threads, macros and labels, submissions, webhooks, AI insights. Triggers on Formspring, MCP formspring server, create form/survey/funnel/booking page/feedback board/help center article/bio page/poll from chat, list submissions or appointments or desk threads, publish, device login, verify MCP setup.
+description: Use when working with Formspring (formspring.io) via MCP — forms, surveys, funnels, short links/QR, automations, booking pages and appointments, feedback boards/roadmap/changelog, knowledge base/help center articles, link-in-bio pages, polls and live poll events/audience Q&A, Response Desk/help desk threads, macros and labels, contacts/CRM (contact lookup, timeline, follow-ups, duplicates), agency mode (client portal, approvals, client reports), submissions, webhooks, AI insights. Triggers on Formspring, MCP formspring server, create form/survey/funnel/booking page/feedback board/help center article/bio page/poll from chat, list submissions or appointments or desk threads, what do we know about a contact, who to follow up with, merge duplicate contacts, pending client approvals, send a client report, publish, device login, verify MCP setup.
 ---
 
 # Formspring agent skill
@@ -35,6 +35,20 @@ One row per Formspring product. Start with the listed tool (or run the product's
 | `link-in-bio` | Link-in-bio profile page | `create-bio-page-tool`, `list-bio-pages-tool` | no required args | `create-link-tool`, `create-form-tool` | `/formspring:create-bio-page` |
 | `polls` | Single-question poll; live poll event with join code, Q&A | `create-poll-tool`, `create-poll-event-tool` | `{name}` (both) | `create-form-tool`, `create-survey-tool` | `/formspring:create-poll` |
 | `response-desk` | Response Desk / help desk threads, macros, labels | `list-desk-threads-tool`, `list-desk-macros-tool`, `list-desk-labels-tool` | no required args; run a macro: `run-desk-macro-tool` `{thread_id, macro_id}` | `list-submissions-tool` | `/formspring:desk-snapshot` |
+
+## Contacts and agency (workspace capabilities)
+
+Not separate products: every form, survey, funnel, booking and poll submission lands in **Contacts** (the CRM), and **agency mode** runs client workspaces, the client portal, approvals and client reports. Route here when the user says contact, lead, CRM, customer record, follow-up, task, duplicate, merge, timeline, consent (`contacts`) or agency, client, client workspace, portal, approval, client report (`agency`). Look up ids with the list tools; never guess them.
+
+| Area | User wants | Start with | Minimum call | Not | Command |
+| --- | --- | --- | --- | --- | --- |
+| `contacts` | Who a person is, their history, notes, follow-ups, duplicates; CRM records | `list-contacts-tool`, `get-contact-tool`, `list-contact-timeline-tool`, `list-tasks-tool`, `list-contact-duplicates-tool` | search: `{q}` (email, name, company); contact: `{contact_id}`; follow-up: `create-contact-follow-up-tool` `{contact_id, days}`; merge: `merge-contacts-tool` `{contact_id, duplicate_ids}` | `list-submissions-tool` | `/formspring:contact-360` |
+| `agency` | Client overview, portal clients, approvals, client reports | `get-agency-settings-tool`, `get-agency-overview-tool`, `list-portal-clients-tool`, `list-approval-requests-tool`, `list-client-report-schedules-tool` | no required args; report: `get-client-report-tool` `{client_id}`; send now: `send-client-report-now-tool` `{schedule_id}`; decide: `approve-approval-request-tool` `{approval_request_id}` | `list-forms-tool` | `/formspring:agency-snapshot` |
+
+- **Contacts** need a Pro, Team or Scale plan and `contacts:read` / `contacts:write`. Custom CRM objects: `list-crm-objects-tool`, `list-crm-records-tool`, `search-crm-records-tool`, `create-crm-record-tool`. Docs: [Contacts](https://formspring.io/docs/contacts/overview), [timeline and notes](https://formspring.io/docs/contacts/timeline-and-notes), [tasks and follow-ups](https://formspring.io/docs/contacts/tasks-and-follow-ups), [duplicates and merging](https://formspring.io/docs/contacts/duplicates-and-merging), [notes and consent](https://formspring.io/docs/contacts/notes-and-consent).
+- **Agency** tools need a Team or Scale plan and `agency:read` / `agency:write`; approval requests need `approvals:read` / `approvals:write`. If `get-agency-settings-tool` returns `is_agency: false`, agency mode is off: point the user to [agency docs](https://formspring.io/docs/agency/overview) and never call `set-agency-mode-tool` unless they ask. `list-client-approvals-tool`, `approve-client-deployment-tool` and `reject-client-deployment-tool` work only with a client workspace token. Docs: [client accounts](https://formspring.io/docs/agency/client-accounts), [client portal](https://formspring.io/docs/agency/client-portal).
+- **Plan gate:** on a plan without the feature the tools are missing from `tools/list` and calling one fails as an unknown tool; agency tools can also return `{locked: true, feature: "agency", plan}`. Tell the user which plan unlocks it (Contacts: Pro; agency: Team) instead of retrying.
+- Merging, approving, sending a client report, adding a note or follow-up and changing consent are writes: show the exact call and wait for the user to confirm it.
 
 ## Setup prompts (slash commands)
 
@@ -76,6 +90,8 @@ Add per product when the user needs it:
 - Link-in-bio: `bio:read`, `bio:write`, `bio:analytics:read`
 - Polls: `polls:read`, `polls:write`, `polls:publish`, `polls:present`
 - Response Desk: `desk:read`, `desk:reply`, `desk:assign`, `desk:admin`
+- Contacts: `contacts:read`, `contacts:write`
+- Agency: `agency:read`, `agency:write`; approvals: `approvals:read`, `approvals:write`
 - AI insights: `insights:read`
 
 Avoid `tokens:write` unless the user explicitly needs to mint tokens via MCP.
@@ -86,8 +102,8 @@ Device authorization and the setup wizard mint tokens with dashboard-safe defaul
 
 `tools/list` only shows tools the workspace plan includes:
 
-- **Free:** forms, links, link-in-bio and polls. Survey, funnel, booking, feedback, webhook, AI, knowledge and Response Desk tools are hidden. `list-templates-tool` for `survey` or `funnel` returns a plan error.
-- **Pro / Team:** adds surveys, funnels, bookings, feedback, webhooks and AI insights.
+- **Free:** forms, links, link-in-bio and polls. Survey, funnel, booking, feedback, webhook, AI, knowledge, Response Desk, Contacts and agency tools are hidden. `list-templates-tool` for `survey` or `funnel` returns a plan error.
+- **Pro / Team:** adds surveys, funnels, bookings, feedback, webhooks, AI insights and Contacts. **Team** also adds agency mode.
 - **Scale:** adds the knowledge base (help centers) and the Response Desk.
 
 Explain the upgrade; do not guess paid tools exist.

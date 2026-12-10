@@ -67,3 +67,15 @@ Polls: `update-poll-tool`, `publish-poll-tool`, `get-poll-results-tool`. Live ev
 Command: `/formspring:desk-snapshot`.
 
 Threads: `get-desk-thread-tool`, `reply-desk-thread-tool`, `assign-desk-thread-tool`, `resolve-desk-thread-tool`. Saved replies: `create-desk-macro-tool`, `run-desk-macro-tool`. Labels: `create-desk-label-tool`. Routing: `create-desk-routing-rule-tool`.
+
+## Contacts (capability)
+
+Command: `/formspring:contact-360`.
+
+Lookup: `list-contacts-tool` (`q`, `tag`, `owner`, `lifecycle_stage`), `get-contact-tool`, `list-assigned-contacts-tool`. History: `list-contact-timeline-tool`, `list-contact-notes-tool`, `list-contact-consents-tool`. Follow-ups: `list-tasks-tool` (`view`: mine, today, overdue, all, done), `create-contact-follow-up-tool`, `update-task-tool`. Notes: `add-contact-note-tool`, `pin-contact-note-tool`. Duplicates: `list-contact-duplicates-tool`, `merge-contacts-tool`, `undo-contact-merge-tool`. Consent: `record-contact-consent-tool` (only when the user asks). CRM objects and records: `list-crm-objects-tool`, `list-crm-records-tool`, `search-crm-records-tool`, `create-crm-record-tool`, `update-crm-record-tool`. Deals and companies: `list-deals-tool`, `list-companies-tool`.
+
+## Agency (capability)
+
+Command: `/formspring:agency-snapshot`.
+
+State: `get-agency-settings-tool`, `get-agency-overview-tool`, `list-sub-accounts-tool`. Portal: `list-portal-clients-tool`, `invite-portal-client-tool`, `pause-portal-client-tool`, `resume-portal-client-tool`. Approvals: `list-approval-requests-tool`, `approve-approval-request-tool`, `reject-approval-request-tool`; inside a client workspace `list-client-approvals-tool`, `approve-client-deployment-tool`, `reject-client-deployment-tool`. Client reports: `list-client-report-schedules-tool`, `get-client-report-tool`, `create-client-report-schedule-tool`, `send-client-report-now-tool`.

@@ -3,6 +3,9 @@
 # must have a routing row in the skill and in the Cursor rule, so an agent can
 # route any product to the right MCP tools, and at least one slash command under
 # commands/ (mapped in scripts/data/product-commands.txt as "<slug> <command>").
+# Workspace capabilities that are not /products pages (contacts, agency) live in
+# scripts/data/areas.txt and must meet the same rules; they are never part of
+# the --live diff.
 #
 # A routing row is a markdown table row whose first cell is the backticked
 # product slug, for example: | `bookings` | Booking page ... | `create-booking-page-tool` |
@@ -10,14 +13,17 @@
 #   ./scripts/check-product-coverage.sh          # offline check (CI)
 #   ./scripts/check-product-coverage.sh --live   # also diff products.txt against
 #                                                # the /products/* links on formspring.io
-#   ./scripts/check-product-coverage.sh --self-test  # negative test: drop one product's
-#                                                # commands from the map, expect failure
+#   ./scripts/check-product-coverage.sh --self-test  # negative tests: drop one product's
+#                                                # commands from the map, and one area's
+#                                                # routing row from the skill; expect failure
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
 PRODUCTS=scripts/data/products.txt
-FILES=(skills/formspring/SKILL.md rules/formspring-product-routing.mdc)
+AREAS=scripts/data/areas.txt
+SKILL="${SKILL_FILE:-skills/formspring/SKILL.md}"
+FILES=("$SKILL" rules/formspring-product-routing.mdc)
 COMMANDS="${PRODUCT_COMMANDS:-scripts/data/product-commands.txt}"
 
 if [ "${1:-}" = "--self-test" ]; then
@@ -30,10 +36,21 @@ if [ "${1:-}" = "--self-test" ]; then
     exit 1
   fi
   echo "Self-test OK (missing command for \`$first\` is caught)."
-  exec "$0"
+  area=$(head -n1 "$AREAS")
+  skill_tmp=$(mktemp)
+  trap 'rm -f "$tmp" "$skill_tmp"' EXIT
+  grep -vE "^\| \`${area}\` \|" skills/formspring/SKILL.md > "$skill_tmp"
+  if SKILL_FILE="$skill_tmp" "$0" >/dev/null 2>&1; then
+    echo "self-test failed: removing the routing row for \`$area\` did not fail the check" >&2
+    exit 1
+  fi
+  echo "Self-test OK (missing routing row for \`$area\` is caught)."
+  "$0"
+  exit $?
 fi
 
 [ -s "$PRODUCTS" ] || { echo "missing $PRODUCTS" >&2; exit 1; }
+[ -s "$AREAS" ] || { echo "missing $AREAS" >&2; exit 1; }
 [ -s "$COMMANDS" ] || { echo "missing $COMMANDS" >&2; exit 1; }
 
 fail=0
@@ -43,7 +60,7 @@ while IFS= read -r slug; do
   count=$((count + 1))
   for f in "${FILES[@]}"; do
     if ! grep -qE "^\| \`${slug}\` \|.*-tool\`" "$f"; then
-      echo "$f: no routing row for product \`$slug\` (expected a table row starting with | \`$slug\` | that names its tools)" >&2
+      echo "$f: no routing row for \`$slug\` (expected a table row starting with | \`$slug\` | that names its tools)" >&2
       fail=1
     fi
   done
@@ -58,7 +75,9 @@ while IFS= read -r slug; do
       fail=1
     fi
   done
-done < "$PRODUCTS"
+done < <(cat "$PRODUCTS" "$AREAS")
+areas=$(grep -c . "$AREAS")
+count=$((count - areas))
 
 if [ "${1:-}" = "--live" ]; then
   url="${FORMSPRING_URL:-https://formspring.io}/"
@@ -77,4 +96,4 @@ if [ "$fail" -ne 0 ]; then
   exit 1
 fi
 
-echo "Product routing OK ($count products in ${FILES[*]}; each has a command in $COMMANDS)."
+echo "Product routing OK ($count products and $areas areas in ${FILES[*]}; each has a command in $COMMANDS)."

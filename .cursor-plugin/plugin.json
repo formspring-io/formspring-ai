@@ -1,8 +1,8 @@
 {
   "name": "formspring",
   "displayName": "Formspring",
-  "description": "Manage Formspring forms, surveys, funnels, links, automations, bookings, feedback boards, knowledge base, link-in-bio, polls, and Response Desk from Cursor via the Formspring MCP server.",
-  "version": "1.2.8",
+  "description": "Manage Formspring forms, surveys, funnels, links, automations, bookings, feedback boards, knowledge base, link-in-bio, polls, Response Desk, contacts (CRM), and agency mode from Cursor via the Formspring MCP server.",
+  "version": "1.2.9",
   "author": {
     "name": "Formspring",
     "url": "https://formspring.io"

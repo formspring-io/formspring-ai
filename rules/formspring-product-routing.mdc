@@ -23,6 +23,16 @@ Tool names are kebab-case `<action>-<thing>-tool` (for example `list-forms-tool`
 | `polls` | Single-question poll; live poll event / Q&A | `create-poll-tool`, `create-poll-event-tool` | `create-form-tool`, `create-survey-tool` |
 | `response-desk` | Response Desk / help desk threads, macros, labels | `list-desk-threads-tool`, `list-desk-macros-tool`, `list-desk-labels-tool` | `list-submissions-tool` |
 
+Contacts and agency mode are workspace capabilities, not products. Triggers: contact, lead, CRM, customer record, follow-up, duplicate, timeline, consent (`contacts`); agency, client, portal, approval, client report (`agency`).
+
+| Area | User wants | MCP tool | Do not use |
+| --- | --- | --- | --- |
+| `contacts` | Contact lookup, timeline, notes, follow-ups, duplicates, CRM records | `list-contacts-tool` `{q}`, `get-contact-tool` `{contact_id}`, `list-contact-timeline-tool` `{contact_id}`, `list-tasks-tool`, `list-contact-duplicates-tool`; writes: `create-contact-follow-up-tool` `{contact_id, days}`, `merge-contacts-tool` `{contact_id, duplicate_ids}` | `list-submissions-tool` |
+| `agency` | Client overview, portal clients, approvals, client reports | `get-agency-settings-tool`, `get-agency-overview-tool`, `list-portal-clients-tool`, `list-approval-requests-tool`, `list-client-report-schedules-tool`; writes: `send-client-report-now-tool` `{schedule_id}`, `approve-approval-request-tool` `{approval_request_id}` | `set-agency-mode-tool` (only when the user asks) |
+
+- Commands: `/formspring:contact-360 <email or name>`, `/formspring:agency-snapshot`. Merges, approvals, report sends, notes, follow-ups and consent changes wait for explicit user confirmation.
+- Contacts need **Pro** or higher; agency mode needs **Team** or **Scale**. Without the feature the tools are missing (unknown tool) or agency tools return `{locked: true, feature: "agency"}`: name the plan that unlocks it instead of retrying.
+
 - Discover starters with `list-templates-tool` (`product`: `form`, `survey`, `funnel`, or `poll`).
 - On **Free** plans, survey, funnel, booking, feedback, webhook and AI tools are hidden (Pro+); knowledge base and Response Desk tools need **Scale**. Explain the upgrade instead of inventing tools.
 - Customer-facing copy: say **Formspring** only; do not expose internal stack or codenames.

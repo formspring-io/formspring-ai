@@ -39,7 +39,7 @@ claude plugin validate . --strict
 FORMSPRING_TOKEN=... ./scripts/check-tool-names.sh --refresh
 ```
 
-**Product coverage:** `scripts/check-product-coverage.sh` fails when a product slug in `scripts/data/products.txt` has no routing row (`| \`slug\` | … |`) in `skills/formspring/SKILL.md` or `rules/formspring-product-routing.mdc`, or no slash command in `scripts/data/product-commands.txt` (`<slug> <command>`, the command must exist under `commands/`). `--self-test` runs the negative test. When formspring.io adds a product, run it with `--live` to diff the list against the site's `/products/*` links, then add the slug and its rows.
+**Product coverage:** `scripts/check-product-coverage.sh` fails when a product slug in `scripts/data/products.txt` has no routing row (`| \`slug\` | … |`) in `skills/formspring/SKILL.md` or `rules/formspring-product-routing.mdc`, or no slash command in `scripts/data/product-commands.txt` (`<slug> <command>`, the command must exist under `commands/`). Workspace capabilities that are not `/products/*` pages (`contacts`, `agency`) are listed in `scripts/data/areas.txt` and need the same routing rows and command; they are left out of the `--live` diff. `--self-test` runs the negative tests (a missing product command, a missing area routing row). When formspring.io adds a product, run it with `--live` to diff the list against the site's `/products/*` links, then add the slug and its rows.
 
 Never commit API tokens. Token placeholder syntax per client:
 
